@@ -1,0 +1,26 @@
+flowchart TD
+
+U[User Browser] --> B[Browser Security Layer]
+
+B --> CSP[CSP Enforcement]
+B --> HSTS[HSTS Transport Security]
+B --> FP[Frame Protection]
+B --> RP[Referrer Policy]
+B --> PP[Permissions Policy]
+
+CSP --> A[Application Execution Context]
+HSTS --> A
+FP --> A
+RP --> A
+PP --> A
+
+A --> API[Backend APIs]
+API --> DB[(Data Layer)]
+
+subgraph "Trust Boundary"
+B
+A
+API
+end
+
+note1["Observation: Browser layer often evolves independently from backend security controls"]

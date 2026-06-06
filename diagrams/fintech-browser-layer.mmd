@@ -1,0 +1,13 @@
+flowchart LR
+
+Frontend[Frontend Release Velocity] --> Drift[Security Baseline Drift]
+
+Drift --> CSPGaps[CSP Inconsistencies]
+Drift --> FrameIssues[Frame Protection Gaps]
+Drift --> HeaderInconsistency[Header Misalignment]
+
+CSPGaps --> Risk[Expanded Browser Attack Surface]
+FrameIssues --> Risk
+HeaderInconsistency --> Risk
+
+Risk --> Exposure[Increased Exposure Under Scale]
